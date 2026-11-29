@@ -17,10 +17,12 @@ def test_login_staging():
     driver = webdriver.Chrome(options=options)
     driver.implicitly_wait(10)
     try:
-        # Pakai 'or' agar jika env kosong tetap memakai nilai default
-        base_url = os.getenv("BASE_URL") or "https://www.saucedemo.com"
-        user = os.getenv("TEST_USER") or "standard_user"
-        passwd = os.getenv("TEST_PASS") or "secret_sauce"
+        base_url = (os.getenv("BASE_URL") or "https://www.saucedemo.com").strip()
+        if not base_url.startswith("http"):
+            base_url = "https://" + base_url
+
+        user = (os.getenv("TEST_USER") or "standard_user").strip()
+        passwd = (os.getenv("TEST_PASS") or "secret_sauce").strip()
 
         driver.get(base_url)
         driver.find_element(By.ID, "user-name").send_keys(user)
