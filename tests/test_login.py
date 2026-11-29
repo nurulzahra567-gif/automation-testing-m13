@@ -8,16 +8,19 @@ load_dotenv()
 
 def test_login_staging():
     options = Options()
-    options.add_argument("--headless=new")
+    options.add_argument("--headless")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
 
     driver = webdriver.Chrome(options=options)
+    driver.implicitly_wait(10)
     try:
-        base_url = os.getenv("BASE_URL", "https://www.saucedemo.com")
-        user = os.getenv("TEST_USER", "standard_user")
-        passwd = os.getenv("TEST_PASS", "secret_sauce")
+        # Pakai 'or' agar jika env kosong tetap memakai nilai default
+        base_url = os.getenv("BASE_URL") or "https://www.saucedemo.com"
+        user = os.getenv("TEST_USER") or "standard_user"
+        passwd = os.getenv("TEST_PASS") or "secret_sauce"
 
         driver.get(base_url)
         driver.find_element(By.ID, "user-name").send_keys(user)
